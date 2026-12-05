@@ -388,3 +388,109 @@
 - Recalculating every window from scratch can take `O(n × k)` time; maintaining window state can reduce it to `O(n)`.
 
 ------------------------------------------------------------------------
+
+## <span style="color:orange"> 5. Linked List </span>
+
+### When to use
+
+- Need to insert or delete elements without shifting other elements.
+- Need to manipulate nodes using references instead of array indices.
+- Need to reverse a sequence of nodes.
+- Need to detect cycles or find the middle of a linked list.
+- Need to merge or rearrange multiple linked lists.
+- Need to implement data structures like LRU Cache using HashMap + Doubly Linked List.
+
+### How to identify it
+
+- Ask: **Am I required to manipulate nodes or their connections?**
+- Ask: **Do I need to insert or delete nodes frequently?**
+- Ask: **Can fast and slow pointers help solve the problem?**
+- Ask: **Do I need to reverse, merge, or rearrange nodes?**
+- Ask: **Does the problem involve cycles or repeated traversal?**
+- If yes, consider Linked List techniques.
+
+### Clues in the question
+
+- "Reverse a linked list".
+- "Find the middle node".
+- "Detect a cycle" or "cycle entry point".
+- "Remove the Nth node from the end".
+- "Merge two sorted linked lists".
+- "Reorder linked list".
+- "Palindrome linked list".
+- "Intersection of two linked lists".
+- "Add two numbers represented by linked lists".
+- "Constant-time insertion and deletion".
+- "Least Recently Used (LRU) Cache".
+
+### Common techniques
+
+- Singly Linked List: Each node stores data and a reference to the next node.
+- Doubly Linked List: Each node stores references to both previous and next nodes.
+- Dummy Node: Use a temporary node before the head to simplify edge cases involving head deletion or insertion.
+- Fast and Slow Pointers: Move pointers at different speeds to find the middle or detect cycles.
+- Reverse Pointers: Change `next` references to reverse the linked list.
+- In-place Reversal: Maintain `prev`, `cur`, and `next` references while reversing links.
+- Recursive Reversal: Reverse the remaining list recursively and reconnect nodes.
+- Two Pointers: Maintain a fixed gap between pointers to find the Nth node from the end.
+- Merge Lists: Compare nodes from two sorted lists and connect the smaller node.
+- Split and Merge: Divide a linked list into smaller parts, then merge them; useful for merge sort.
+- Cycle Detection: Use Floyd's slow and fast pointer algorithm.
+- HashSet: Store visited node references to detect cycles or repeated nodes.
+- Intersection: Use two pointers that switch their starting lists to align traversal distances.
+- HashMap + Doubly Linked List: Maintain fast lookup and O(1) insertion/deletion, useful for LRU Cache.
+
+### Questions to recognize
+
+- Reverse Linked List → iterative pointer reversal.
+- Reverse Linked List II → reverse a sublist.
+- Merge Two Sorted Lists → two pointers + dummy node.
+- Reorder List → find middle + reverse second half + merge.
+- Remove Nth Node From End → fast/slow pointers + dummy node.
+- Linked List Cycle → Floyd's cycle detection.
+- Linked List Cycle II → detect cycle + find cycle entry.
+- Find the Duplicate Number → Floyd's cycle detection on array values.
+- Intersection of Two Linked Lists → two pointers with list switching.
+- Palindrome Linked List → find middle + reverse second half + compare.
+- Add Two Numbers → simultaneous traversal + carry.
+- Copy List with Random Pointer → HashMap or interleaving nodes.
+- LRU Cache → HashMap + Doubly Linked List.
+- Sort List → merge sort.
+
+### Common traps / checks
+
+- Always consider whether the head or tail is changing.
+- Before changing a pointer, save the next node if it is still needed.
+- For deletion, update both neighboring references in a doubly linked list.
+- In a doubly linked list, maintain both `next` and `prev` connections.
+- Use a dummy node to simplify deletion of the head.
+- Check empty list, single node, and two-node cases.
+- Be careful with `null` references before accessing `next` or `prev`.
+- In fast/slow pointer problems, verify the loop condition before accessing `fast.next`.
+- For cycle detection, compare node references (`==`), not node values.
+- For reversing a list, avoid losing the remaining nodes.
+- For Nth node from end, maintain the correct gap between pointers.
+- For palindrome checking, decide whether the original list must be restored.
+- For LRU Cache, maintain these invariants:
+  - Head = Most Recently Used.
+  - Tail = Least Recently Used.
+  - `head.prev == null`.
+  - `tail.next == null`.
+  - Every linked-list node must exist in the HashMap.
+  - Every HashMap node must exist in the linked list.
+- In LRU Cache, remove → update → reinsert when modifying a node's sorting position.
+
+### Complexity reminders
+
+- Access by position: O(n) time.
+- Search by value: O(n) time.
+- Insert/delete at head: O(1) time.
+- Insert/delete at tail: O(1) if tail reference is maintained; deletion also requires the previous node in a singly linked list.
+- Reverse linked list: O(n) time, O(1) extra space iteratively.
+- Find middle using fast/slow pointers: O(n) time, O(1) space.
+- Cycle detection: O(n) time, O(1) space.
+- Merge two sorted lists: O(n + m) time, O(1) auxiliary space when relinking nodes.
+- Merge sort on linked list: O(n log n) time, O(log n) recursion stack space.
+- LRU Cache: O(1) average time for get and put using HashMap + Doubly Linked List.
+
+------------------------------------------------------------------------
