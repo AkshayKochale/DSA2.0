@@ -494,3 +494,177 @@
 - LRU Cache: O(1) average time for get and put using HashMap + Doubly Linked List.
 
 ------------------------------------------------------------------------
+
+## <span style="color:orange"> 6. Binary Tree </span>
+
+### When to use
+
+- Need to represent hierarchical data with parent-child relationships.
+- Need to search, insert, delete, or traverse nodes.
+- Need to find depth, height, diameter, or maximum path sum.
+- Need to find relationships between nodes such as ancestors, descendants, or lowest common ancestor.
+- Need to process nodes level by level.
+- Need to validate or construct a Binary Search Tree.
+
+### How to identify it
+
+- Ask: **Does the problem involve parent-child relationships?**
+- Ask: **Do I need to visit every node or a specific subtree?**
+- Ask: **Can recursion solve the left and right subtrees independently?**
+- Ask: **Does the problem require level-by-level processing?**
+- Ask: **Do I need information from both left and right subtrees?**
+- If yes, consider Binary Tree traversal techniques.
+
+### Clues in the question
+
+- "Maximum depth", "minimum depth", or "height".
+- "Diameter of binary tree".
+- "Invert", "serialize", or "deserialize tree".
+- "Level order traversal".
+- "Path sum" or "maximum path sum".
+- "Lowest common ancestor".
+- "Validate BST" or "Kth smallest element".
+- "Build tree from preorder/inorder traversal".
+- "Symmetric tree" or "same tree".
+- "Right side view" or "left side view".
+
+### Common techniques
+
+- DFS Preorder: Process root → left → right. Useful for copying, serialization, and tree construction.
+- DFS Inorder: Process left → root → right. Produces sorted order in a BST.
+- DFS Postorder: Process left → right → root. Useful when parent needs results from children.
+- BFS / Level Order: Use a Queue to process nodes level by level.
+- Recursive DFS: Solve left and right subtrees recursively.
+- Iterative DFS: Use a Stack to simulate recursive traversal.
+- Height / Depth: Calculate subtree heights recursively.
+- Diameter: Combine left height + right height at each node.
+- Path Sum: Track the running sum while traversing root-to-leaf paths.
+- Tree Construction: Use traversal order and a HashMap for efficient index lookup.
+- BST: Use ordering property: left < root < right.
+- Lowest Common Ancestor: Find where the target nodes split into different subtrees.
+
+### Questions to recognize
+
+- Maximum Depth of Binary Tree → DFS / BFS.
+- Invert Binary Tree → DFS recursion.
+- Same Tree → recursive comparison.
+- Subtree of Another Tree → DFS + tree comparison.
+- Diameter of Binary Tree → postorder DFS.
+- Balanced Binary Tree → DFS + height calculation.
+- Binary Tree Level Order Traversal → BFS + Queue.
+- Right Side View → BFS / DFS.
+- Path Sum → DFS.
+- Lowest Common Ancestor → recursive DFS.
+- Construct Binary Tree from Preorder and Inorder → recursion + HashMap.
+- Validate Binary Search Tree → DFS with min/max boundaries.
+- Kth Smallest Element in BST → inorder traversal.
+- Binary Tree Maximum Path Sum → postorder DFS.
+
+### Common traps / checks
+
+- Handle null nodes before accessing their children.
+- Understand the difference between depth and height.
+- Check whether the problem asks for root-to-leaf paths or any path.
+- For path problems, determine whether the path must pass through the root.
+- For diameter, count edges rather than nodes when required.
+- In recursive solutions, clearly define what each function returns.
+- For postorder problems, calculate child results before processing the parent.
+- In level order traversal, capture the queue size before processing each level.
+- For BST validation, use a valid min/max range instead of checking only immediate children.
+- For BST inorder traversal, remember that values are processed in sorted order.
+- When constructing trees, handle duplicate values according to the problem constraints.
+- Check empty tree, single node, skewed tree, and unbalanced tree.
+
+### Complexity reminders
+
+- DFS traversal: O(n) time, O(h) recursion stack space.
+- BFS traversal: O(n) time, O(w) queue space, where w is maximum tree width.
+- Search in Binary Tree: O(n) time.
+- Search in Balanced BST: O(log n) time.
+- Search in Skewed BST: O(n) time.
+- Diameter calculation: O(n) time, O(h) recursion stack space.
+- Validate BST: O(n) time, O(h) recursion stack space.
+- Inorder traversal: O(n) time, O(h) recursion stack space.
+
+------------------------------------------------------------------------
+
+
+## <span style="color:orange"> 7. Tries </span>
+
+### When to use
+
+- Need to store and search words or prefixes efficiently.
+- Need to check whether a word or prefix exists.
+- Need to find words sharing a common prefix.
+- Need autocomplete or dictionary-based search.
+- Need to search words in a grid.
+- Need to perform prefix-based filtering.
+
+### How to identify it
+
+- Ask: Do multiple strings share common prefixes?
+- Ask: Do I need to search by prefix instead of the complete word?
+- Ask: Do I need to efficiently store and retrieve a dictionary of words?
+- Ask: Do I need to find all words matching a prefix?
+- If yes, consider Trie.
+
+### Clues in the question
+
+- "Prefix", "common prefix", or "starts with".
+- "Word dictionary" or "word search".
+- "Autocomplete" or "suggestions".
+- "Search word" or "search prefix".
+- "Find all words with a given prefix".
+- "Replace words using the shortest root".
+- "Maximum XOR" or bitwise prefix matching.
+- "Find words in a character grid".
+
+### Common techniques
+
+- Insert: Traverse characters and create missing nodes.
+- Search: Traverse characters and check whether the final node marks the end of a word.
+- Starts With: Traverse characters; reaching the final node means the prefix exists.
+- End of Word: Use a boolean flag to distinguish a complete word from a prefix.
+- Prefix Search: Traverse to the prefix node, then explore its descendants.
+- DFS on Trie: Collect all words below a given prefix.
+- Word Search: Combine Trie with DFS/backtracking on a grid.
+- Bitwise Trie: Store bits instead of characters to solve XOR problems.
+- Wildcard Search: Use DFS when a wildcard can match multiple characters.
+
+### Questions to recognize
+
+- Implement Trie (Prefix Tree) → Insert / Search / StartsWith.
+- Design Add and Search Words → Trie + DFS.
+- Word Search II → Trie + DFS + Backtracking.
+- Replace Words → Trie + Prefix Search.
+- Longest Word in Dictionary → Trie / Sorting.
+- Map Sum Pairs → Trie + Prefix Sum.
+- Maximum XOR of Two Numbers → Bitwise Trie.
+- Count Prefix and Suffix Pairs → Trie / String matching.
+
+### Common traps / checks
+
+- A prefix is not necessarily a complete word.
+- Always distinguish `isEnd` from node existence.
+- Handle empty strings if allowed by constraints.
+- Do not create duplicate nodes for existing characters.
+- During deletion, remove nodes only when they have no remaining words.
+- For wildcard search, explore all possible matching children.
+- For grid search, mark visited cells and restore them during backtracking.
+- Use a suitable child structure: array for a fixed alphabet, HashMap for a flexible character set.
+- Consider memory usage: Tries can consume more space than HashMap-based word storage.
+
+### Complexity reminders
+
+Let L = word length, N = total number of characters across all inserted words, and K = alphabet size.
+
+- Insert: O(L) time.
+- Search: O(L) time.
+- Starts With: O(L) time.
+- Build Trie: O(N) time.
+- Trie Space: O(N × K) worst case with fixed-size child arrays; actual usage depends on shared prefixes.
+- Prefix Search: O(L + output size) time.
+- DFS over Trie: Depends on the number of visited nodes.
+- Bitwise Trie: O(B) per insert/search, where B is the number of bits.
+
+------------------------------------------------------------------------
